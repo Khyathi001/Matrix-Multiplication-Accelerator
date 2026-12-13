@@ -1,0 +1,6 @@
+bsc -sim -aggressive-conditions -no-warn-action-shadowing -bdir build_bsim -simdir build_bsim -info-dir build_bsim -u -g mkTbMatMul TbMatMul.bsv
+checking package dependencies
+All packages are up to date.
+bsc -sim -aggressive-conditions -no-warn-action-shadowing -bdir build_bsim -simdir build_bsim -info-dir build_bsim -e mkTbMatMul -o mkTbMatMul.bexe
+Bluesim object created: build_bsim/mkTbMatMul.{h,o}
+make: *** [Makefile:40: link] Terminated

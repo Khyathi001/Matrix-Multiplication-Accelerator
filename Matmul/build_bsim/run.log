@@ -1,0 +1,10 @@
+================================================================
+Mini-project --- 4x4x4, Int8 operands, Int32 accumulator
+================================================================
+
+  workload    requests   cycles   stalls   errors
+  ----------  --------  -------  -------  -------
+  W1             40960    53249    12289        0
+  W2            299008   397313    98305        0
+
+MINIPROJ OK  (correct on both workloads)

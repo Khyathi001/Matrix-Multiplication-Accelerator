@@ -1,0 +1,47 @@
+=== Generated schedule for mkMatMul ===
+
+Method schedule
+---------------
+Method: req
+Ready signal: f_req.i_notFull
+Conflict-free: rsp
+Conflicts: req
+ 
+Method: rsp
+Ready signal: f_rsp.i_notEmpty
+Conflict-free: req
+Conflicts: rsp
+ 
+Rule schedule
+-------------
+Rule: rl_load_a
+Predicate: f_req.i_notEmpty && f_rsp.i_notFull && (f_req.first[49:48] == 2'd0)
+Blocking rules: (none)
+ 
+Rule: rl_load_b
+Predicate: f_req.i_notEmpty && f_rsp.i_notFull && (f_req.first[49:48] == 2'd1)
+Blocking rules: (none)
+ 
+Rule: rl_mul_start
+Predicate: f_req.i_notEmpty && f_rsp.i_notFull &&
+	   (f_req.first[49:48] == 2'd2) && (! rg_busy)
+Blocking rules: (none)
+ 
+Rule: rl_mul_step
+Predicate: rg_busy
+Blocking rules: (none)
+ 
+Rule: rl_read_c
+Predicate: f_req.i_notEmpty && f_rsp.i_notFull &&
+	   (f_req.first[49:48] == 2'd3) && (! rg_busy)
+Blocking rules: (none)
+ 
+Logical execution order: req,
+			 rsp,
+			 rl_mul_start,
+			 rl_mul_step,
+			 rl_load_a,
+			 rl_load_b,
+			 rl_read_c
+
+========================================
