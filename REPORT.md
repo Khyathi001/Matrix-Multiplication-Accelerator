@@ -1,4 +1,4 @@
-# The Matrix-Multiply Unit — Mini-Project Part 1 Report
+# The Matrix-Multiply Unit — Report
 
 Khyathi Sri Basireddy — Roll Number: 2023102065
 
